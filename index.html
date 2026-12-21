@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FANDEMONIUM! — How Deep Is Your Lore?</title>
+
+  <!-- Social Link Previews (Open Graph) -->
+  <meta property="og:title" content="FANDEMONIUM! — Pop-Culture Rarity Trivia" />
+  <meta property="og:description" content="Name the rarest answer in 7 prompts. How deep is your lore?" />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+
+  <!-- Brand Fonts: Bangers (Headings), Bungee (Buttons/Accents), Space Grotesk (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bungee&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Fading Comic City Skyline Backdrop -->
+  <div class="skyline-backdrop" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SCREEN 1: START / BEGINNING SCREEN
+       ========================================================= -->
+  <main id="screen-start" class="screen active">
+    <!-- Top Utility Bar -->
+    <header class="top-bar">
+      <div class="pill-group">
+        <button id="btn-streak" class="comic-pill" type="button" title="Your Daily Streak">
+          STREAK: <span id="streak-count">0</span> 🔥
+        </button>
+        <button id="btn-rules" class="comic-pill" type="button">
+          RULES
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Layout (Reflows to 1 Column on Mobile) -->
+    <div class="start-layout">
+      <!-- Left Column: Logo + Play Card -->
+      <section class="hero-column">
+        <img
+          src="assets/logo.png"
+          alt="FANDEMONIUM! Logo"
+          class="brand-logo"
+        />
+
+        <div class="comic-card play-card">
+          <h1 class="card-heading">HOW DEEP IS YOUR LORE?</h1>
+          <p class="card-subtext">Name the rarest answer in these 7 prompts</p>
+
+          <div class="button-stack">
+            <button id="btn-play-daily" class="comic-btn btn-gold" type="button">
+              PLAY DAILY
+            </button>
+            <button id="btn-play-practice" class="comic-btn btn-cyan" type="button">
+              PRACTICE MODE
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive 5-Tier Rarity Meter -->
+      <aside class="meter-panel" aria-label="Rarity Meter">
+        <div class="meter-header">
+          <h2>RARITY METER</h2>
+          <div class="meter-underline">
+            <span class="underline-bar"></span>
+            <span class="underline-star">★</span>
+          </div>
+        </div>
+
+        <div class="meter-body">
+          <!-- Gradient Track + Sliding Pointer -->
+          <div class="meter-track-wrap">
+            <div class="meter-track"></div>
+            <div id="meter-pointer" class="meter-pointer" style="--pos: 10%;"></div>
+          </div>
+
+          <!-- 5 Clickable Rarity Tier Pills -->
+          <div class="tier-list" role="list">
+            <button class="tier-pill tier-multiversal active-tier" data-tier="multiversal" data-pos="8" type="button">
+              100 • MULTIVERSAL
+            </button>
+            <button class="tier-pill tier-cosmic" data-tier="cosmic" data-pos="28" type="button">
+              85 • COSMIC
+            </button>
+            <button class="tier-pill tier-variant" data-tier="variant" data-pos="50" type="button">
+              60 • VARIANT
+            </button>
+            <button class="tier-pill tier-fan" data-tier="fan" data-pos="72" type="button">
+              30 • FAN FAVORITE
+            </button>
+            <button class="tier-pill tier-mainstream" data-tier="mainstream" data-pos="92" type="button">
+              10 • MAINSTREAM
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Tier Explainer (Updates when tapping/hovering a tier) -->
+        <p id="tier-caption" class="tier-caption">
+          Ultra-rare lore pull almost nobody remembers!
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FUTURE SCREENS (Ready to plug in later!)
+       ========================================================= -->
+  <section id="screen-gameplay" class="screen hidden" aria-hidden="true">
+    <div class="placeholder-wrap">
+      <div class="comic-card placeholder-card">
+        <span id="mode-badge" class="mode-badge">DAILY MODE</span>
+        <h2 class="card-heading">GAMEPLAY SCREEN READY</h2>
+        <p class="card-subtext">
+          This is where the 25-second timer, prompt card, and no-reset retry input will plug in next.
+        </p>
+        <button id="btn-back-start" class="comic-btn btn-gold" type="button">
+          ← BACK TO START
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Future screens you can uncomment/fill in later:
+       <section id="screen-reveal" class="screen hidden"></section>
+       <section id="screen-summary" class="screen hidden"></section>
+  -->
+
+  <!-- =========================================================
+       INTERACTIVE RULES MODAL
+       ========================================================= -->
+  <div id="rules-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="comic-card modal-card">
+      <button id="btn-close-rules" class="modal-close" type="button" aria-label="Close Rules">✕</button>
+      <h2 id="rules-title" class="card-heading">HOW TO PLAY</h2>
+
+      <ul class="rules-list">
+        <li><strong>7 Prompts, 25 Seconds Each:</strong> Answer fast before the clock runs out.</li>
+        <li><strong>Rarer = Higher Score:</strong> Obvious picks score <strong>10</strong>. Obscure deep cuts hit <strong>100 • MULTIVERSAL</strong>.</li>
+        <li><strong>No-Reset Retries:</strong> If your answer isn't in our database, you'll be prompted to try again—your 25-second timer keeps running!</li>
+        <li><strong>Daily &amp; Practice:</strong> Everyone gets the same 7 daily prompts each day to keep streaks alive and compare scores.</li>
+      </ul>
+
+      <button id="btn-rules-got-it" class="comic-btn btn-gold" type="button">
+        GOT IT!
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Streak info, quick feedback, etc.) -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
