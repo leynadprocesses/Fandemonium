@@ -48,9 +48,6 @@ const FandemoniumApp = {
       this.startGame('daily');
     });
 
-    document.getElementById('btn-play-practice').addEventListener('click', () => {
-      this.startGame('practice');
-    });
 
     document.getElementById('btn-streak').addEventListener('click', () => {
       const msg = this.state.streak > 0
