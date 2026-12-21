@@ -52,7 +52,7 @@ html, body {
   z-index: 0;
   pointer-events: none;
 
-  background-image: url('assets/skyline.png');
+  background-image: url('Assets/skyline.png');
   background-repeat: repeat-x;
   background-position: 0 bottom;
   background-size: auto 100%;
