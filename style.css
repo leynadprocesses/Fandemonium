@@ -1,0 +1,513 @@
+/* =========================================================
+   FANDEMONIUM! BRAND TOKENS
+   ========================================================= */
+:root {
+  --crimson: #D61F26;
+  --cyan: #00AEEF;
+  --white: #FFFFFF;
+  --ink: #111111;
+  --gold: #FFD400;
+
+  /* 5-Tier Rarity Meter Colors */
+  --tier-100: #FFD400;
+  --tier-85: #FF6B2B;
+  --tier-60: #9B5DE5;
+  --tier-30: #00AEEF;
+  --tier-10: #2EC4B6;
+
+  --border: 4px solid var(--ink);
+  --shadow: 7px 7px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+
+  --font-heading: 'Bangers', cursive;
+  --font-accent: 'Bungee', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--crimson);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   SCROLLING FADING COMIC CITY SKYLINE
+   ========================================================= */
+.skyline-backdrop {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46vh;
+  min-height: 240px;
+  max-height: 440px;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image: url('assets/skyline.png');
+  background-repeat: repeat-x;
+  background-position: 0 bottom;
+  background-size: auto 100%;
+
+  animation: scrollSkyline 55s linear infinite;
+}
+
+@keyframes scrollSkyline {
+  from { background-position: 0 bottom; }
+  to   { background-position: -1600px bottom; }
+}
+
+/* =========================================================
+   SCREEN ROUTER & TOP BAR
+   ========================================================= */
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 20px 28px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 12px;
+}
+
+.pill-group {
+  display: flex;
+  gap: 12px;
+}
+
+.comic-pill {
+  background: var(--white);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.comic-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.comic-pill:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* =========================================================
+   START SCREEN TWO-COLUMN LAYOUT (DESKTOP)
+   ========================================================= */
+.start-layout {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-logo {
+  width: min(100%, 460px);
+  height: auto;
+  display: block;
+  margin-bottom: -24px;
+  position: relative;
+  z-index: 2;
+  user-select: none;
+}
+
+/* =========================================================
+   COMIC CARDS & BUTTONS
+   ========================================================= */
+.comic-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 36px 28px 28px;
+  text-align: center;
+}
+
+.card-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.card-subtext {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 24px;
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comic-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border: 3.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-accent);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+.btn-gold { background: var(--gold); }
+.btn-cyan { background: var(--cyan); }
+
+.comic-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+  filter: brightness(1.04);
+}
+
+.comic-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* =========================================================
+   5-TIER RARITY METER PANEL
+   ========================================================= */
+.meter-panel {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+  background: var(--ink);
+  color: var(--white);
+  border: 4px solid var(--white);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+  padding: 22px 22px 18px;
+}
+
+.meter-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.meter-header h2 {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.meter-underline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.underline-bar {
+  width: 145px;
+  height: 3px;
+  background: var(--white);
+  border-radius: 99px;
+}
+
+.underline-star {
+  font-size: 0.9rem;
+}
+
+.meter-body {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.meter-track-wrap {
+  position: relative;
+  width: 24px;
+  min-height: 310px;
+  display: flex;
+  justify-content: center;
+}
+
+.meter-track {
+  width: 16px;
+  height: 100%;
+  border-radius: 999px;
+  border: 2.5px solid var(--white);
+  background: linear-gradient(
+    to bottom,
+    var(--tier-100) 0%,
+    var(--tier-85) 26%,
+    var(--tier-60) 52%,
+    var(--tier-30) 76%,
+    var(--tier-10) 100%
+  );
+}
+
+.meter-pointer {
+  position: absolute;
+  left: 14px;
+  top: var(--pos, 8%);
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid var(--white);
+  transition: top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tier-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tier-pill {
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  border: 2.5px solid transparent;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.tier-pill:hover,
+.tier-pill.active-tier {
+  border-color: var(--white);
+  transform: translateX(4px);
+}
+
+.tier-multiversal { background: var(--tier-100); }
+.tier-cosmic      { background: var(--tier-85); }
+.tier-variant     { background: var(--tier-60); }
+.tier-fan         { background: var(--tier-30); }
+.tier-mainstream  { background: var(--tier-10); }
+
+.tier-caption {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.85rem;
+  color: #E5E5E5;
+  text-align: center;
+  min-height: 2.6em;
+}
+
+/* =========================================================
+   PLACEHOLDER GAMEPLAY SCREEN & MODAL
+   ========================================================= */
+.placeholder-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mode-badge {
+  display: inline-block;
+  background: var(--cyan);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(17, 17, 17, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  position: relative;
+  max-width: 460px;
+  padding-top: 32px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.rules-list {
+  text-align: left;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 24px;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: var(--ink);
+  color: var(--white);
+  border: 3px solid var(--white);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   MOBILE PORTRAIT LAYOUT (9:16 RESPONSIVE)
+   ========================================================= */
+@media (max-width: 860px) {
+  .screen {
+    padding: 16px 16px 28px;
+  }
+
+  .start-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .brand-logo {
+    width: min(92%, 340px);
+    margin-bottom: -18px;
+  }
+
+  .comic-card {
+    padding: 28px 18px 20px;
+  }
+
+  .meter-panel {
+    max-width: 500px;
+    padding: 18px 16px 14px;
+  }
+
+  .meter-body {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Switch vertical bar to horizontal bar on phones */
+  .meter-track-wrap {
+    width: 100%;
+    min-height: 22px;
+    height: 22px;
+    align-items: center;
+  }
+
+  .meter-track {
+    width: 100%;
+    height: 14px;
+    background: linear-gradient(
+      to right,
+      var(--tier-100) 0%,
+      var(--tier-85) 26%,
+      var(--tier-60) 52%,
+      var(--tier-30) 76%,
+      var(--tier-10) 100%
+    );
+  }
+
+  .meter-pointer {
+    top: -6px;
+    left: var(--pos, 8%);
+    transform: translateX(-50%);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 10px solid var(--white);
+    border-bottom: none;
+    transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Neat 2-column grid with Multiversal crowned full-width on top */
+  .tier-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .tier-multiversal {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .tier-pill {
+    font-size: 0.82rem;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .tier-pill:hover,
+  .tier-pill.active-tier {
+    transform: translateY(-2px);
+  }
+}
